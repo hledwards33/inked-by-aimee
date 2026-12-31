@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Inked by Aimee">
+  <rect width="128" height="128" rx="28" fill="#EC8ABD"/>
+  <path d="M-8,28 C14,8 34,36 48,18 C62,0 82,22 108,8 C122,1 132,12 136,24 L136,-8 L-8,-8 Z" fill="#8E0606"/>
+  <path d="M-8,108 C16,92 34,116 54,100 C64,92 70,104 78,96 C88,88 104,112 136,96 L136,136 L-8,136 Z" fill="#8E0606"/>
+  <g fill="#8E0606" font-family="Georgia, 'Times New Roman', serif" font-weight="700" text-anchor="middle">
+    <text x="64" y="79" font-size="34" letter-spacing="1.5" transform="scale(0.88, 1.12)" transform-origin="64 64">INKED</text>
+  </g>
+</svg>
