@@ -16,3 +16,145 @@ h1,h2,h3{letter-spacing:-.025em}h1 em,h2 em{font-weight:400}.section{padding-blo
 @media(max-width:42.5rem){.intro-grid,.profile-grid,.artist-intro-grid,.profile-story,.studio-editorial-grid{grid-template-columns:1fr}.intro-section{padding-top:3.5rem}.intro-art{margin:0 1rem 1rem 2rem;padding-right:12%}.intro-image img{height:400px}.intro-inset{width:40%;right:-2%}.editorial-heading{display:block}.editorial-heading>p{margin-top:1.5rem}.work-grid{grid-template-columns:1fr 1fr}.work-tile-large{grid-column:1/-1}.work-tile-large img{aspect-ratio:4/3}.work-tile-low{margin-top:2rem}.artist-art{max-width:80%;margin:0 auto}.artist-art img{height:350px}.service-list a{grid-template-columns:2rem 1fr auto}.service-list em{grid-column:2;grid-row:2}.service-list b{grid-column:3;grid-row:1}.studio-note{padding:2rem 0}.profile-grid{gap:3rem}.profile-image{max-width:85%}.profile-photos{gap:.6rem}.profile-story{gap:2rem}.intro-copy h1,.profile-hero h1{font-size:clamp(3.8rem,13vw,5.5rem)}}
 @media(prefers-reduced-motion:reduce){.work-tile img{transition:none}}
 .artist-art img,.profile-image img{height:auto;aspect-ratio:551/683;object-fit:contain}
+@font-face {
+  font-family: Caveat;
+  src: url("../fonts/caveat-latin-400.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --ink: #281d20;
+  --hand: Caveat, "Segoe Print", cursive;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: .055;
+  mix-blend-mode: multiply;
+  z-index: 3;
+}
+.hand-note, .artist-art-note, .profile-image .signature {
+  font: 400 1.65rem/1.15 var(--hand);
+  color: var(--brand-crimson);
+}
+.artist-art-note, .profile-image .signature {
+  display: block;
+  position: static;
+  padding: .55rem .55rem 0;
+  text-align: right;
+  transform: none;
+}
+.profile-image .signature { font-size: 2.2rem; }
+.artist-art, .profile-image { position: relative; width: min(100%, 27.5rem); }
+.artist-art img, .profile-image img { height: auto; }
+.drawing {
+  fill: none;
+  stroke: var(--brand-crimson);
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 5rem;
+  pointer-events: none;
+}
+.artist-art .cherries, .profile-image .shell {
+  position: absolute;
+  left: 1rem;
+  bottom: .2rem;
+  width: 3.25rem;
+  transform: rotate(-12deg);
+}
+.profile-image .shell { bottom: .55rem; }
+.profile-story .cherries { margin-top: 2rem; transform: rotate(12deg); }
+.artist-questions h3 { font-size: 1.85rem; }
+.artist-questions p { margin: .5rem 0 1.6rem; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .drawing path {
+      stroke-dasharray: 480;
+      animation: draw-line linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes draw-line { from { stroke-dashoffset: 480; } to { stroke-dashoffset: 0; } }
+.ink-strip {
+  background: var(--brand-crimson) url("../brand/inked-logo.jpg") repeat-x center top / 18rem auto;
+  background-blend-mode: multiply;
+}
+.filter-bar[hidden], .filter-btn[hidden], .gallery-grid[hidden] { display: none; }
+.gallery-grid {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: clamp(2rem,5vw,5rem);
+  align-items: start;
+  max-width: 65rem;
+  margin-inline: auto;
+}
+.gallery-card, .gallery-trigger, .gallery-trigger-inner {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.gallery-card:nth-child(even) { margin-top: 4rem; }
+.gallery-trigger { aspect-ratio: auto; }
+.gallery-trigger-inner, .gallery-trigger img { height: auto; }
+.gallery-caption {
+  padding: .85rem 0 0;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem .75rem;
+}
+.gallery-caption h3 { font-size: 1.65rem; margin: 0; }
+.work-tile-large img { object-position: right; }
+@media (max-width: 42.5rem) {
+  .top-ribbon, .nav-actions .icon-btn, .back-to-top,
+  .intro-copy .editorial-actions .text-link, .hand-note { display: none; }
+  .nav-bar { min-height: 3.75rem; gap: .4rem; }
+  .brand-sub { font-size: .54rem; }
+  .menu-toggle { min-height: 44px; padding: .45rem .75rem; }
+  .section, .studio-editorial { padding-block: 3.25rem; }
+  .intro-section, .profile-hero { padding-block: 2rem 3rem; }
+  .intro-grid, .profile-grid, .artist-intro-grid { grid-template-columns: minmax(0,1fr); gap: 2rem; }
+  .intro-copy h1, .profile-hero h1 {
+    font-size: clamp(3rem,13vw,5rem);
+    line-height: .96;
+    margin-bottom: 1rem;
+  }
+  .overline { margin-bottom: .85rem; font-size: .61rem; }
+  .intro-lead { font-size: 1rem; line-height: 1.5; margin: 0; }
+  .editorial-actions { margin-top: 1.15rem; gap: 1rem; }
+  .intro-image img { height: auto; aspect-ratio: 4/5; }
+  .intro-inset { bottom: -1%; }
+  .intro-inset figcaption { font-size: .5rem; letter-spacing: .04em; }
+  .sketch-flower { width: 3.2rem; }
+  .ink-strip { font-size: .55rem; gap: .6rem; letter-spacing: .07em; }
+  .ink-strip span:nth-last-child(-n+2) { display: none; }
+  .profile-grid > div:first-child { display: contents; }
+  .profile-grid { gap: 1rem; }
+  .profile-grid .overline { order: -3; margin: 0; }
+  .profile-grid h1 { order: -2; margin: 0; }
+  .profile-grid h1 br { display: none; }
+  .profile-grid h1 em { margin-left: .15em; }
+  .profile-image { order: -1; margin: .6rem auto 1.45rem; max-width: min(80%,20rem); }
+  .profile-grid p, .profile-grid .text-link { margin: 0; justify-self: start; }
+  .profile-story .cherries { display: none; }
+  .artist-intro-grid { gap: 3rem; }
+  .artist-intro .intro-lead { margin: 1rem 0; }
+  .gallery-grid { grid-template-columns: minmax(0,1fr); }
+  .gallery-card:nth-child(even) { margin-top: 0; }
+  .mobile-book-bar {
+    inset: auto 0 0;
+    border: 0;
+    border-radius: 0;
+    padding: 0 0 env(safe-area-inset-bottom,0px);
+    gap: 0;
+    box-shadow: none;
+  }
+  .mobile-book-bar .btn { min-height: 44px; padding: .4rem; font-size: .8rem; }
+  body { padding-bottom: calc(44px + env(safe-area-inset-bottom,0px)); }
+  html { scroll-padding-block: 5rem calc(48px + env(safe-area-inset-bottom,0px)); }
+}
