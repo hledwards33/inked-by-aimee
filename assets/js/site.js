@@ -248,7 +248,7 @@
   if (galleryHost && window.INKED_PORTFOLIO) {
     const category = galleryHost.dataset.portfolioCategory;
     const rootPrefix = galleryHost.dataset.rootPrefix || "../../";
-    const items = window.INKED_PORTFOLIO[category] || [];
+    const items = (window.INKED_PORTFOLIO[category] || []).filter((item) => item.image);
     const filterButtons = document.querySelectorAll("[data-filter]");
     let currentFilter = "all";
     let filteredItems = items.slice();
@@ -284,14 +284,14 @@
           ? items.slice()
           : items.filter((item) => item.style === currentFilter);
 
-      galleryHost.innerHTML = filteredItems
+      galleryHost.innerHTML = filteredItems.length ? filteredItems
         .map((item, idx) => {
           const mediaHtml = item.image
             ? `<img src="${rootPrefix}${item.image}" alt="${item.alt}" loading="lazy" decoding="async">`
             : `<div class="placeholder-art">
                  ${getPlaceholderSvg(item.placeholderIcon)}
                  <strong>${item.title}</strong>
-                 <span>Photo Slot · Add to Portfolio</span>
+                 <span>Portfolio image</span>
                </div>`;
 
           return `
@@ -312,7 +312,7 @@
               </figcaption>
             </figure>`;
         })
-        .join("");
+        .join("") : '<p class="gallery-empty">There are no photos to show here yet. Explore the treatments above or get in touch with Aimee on Instagram.</p>';
 
       const countEl = document.querySelector("[data-gallery-count]");
       if (countEl) {
@@ -377,7 +377,7 @@
         : `<div class="placeholder-art" style="min-height: 16rem; width: 100%;">
              ${getPlaceholderSvg(item.placeholderIcon)}
              <strong>${item.title}</strong>
-             <span>Drop real photo in assets/img/portfolio/${category}/</span>
+             <span>Portfolio image</span>
            </div>`;
     }
 
