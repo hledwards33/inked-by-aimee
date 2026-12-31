@@ -248,35 +248,21 @@
   if (galleryHost && window.INKED_PORTFOLIO) {
     const category = galleryHost.dataset.portfolioCategory;
     const rootPrefix = galleryHost.dataset.rootPrefix || "../../";
-    const items = window.INKED_PORTFOLIO[category] || [];
+    const items = (window.INKED_PORTFOLIO[category] || []).filter((item) => item.image);
     const filterButtons = document.querySelectorAll("[data-filter]");
+    if (!items.length) {
+      galleryHost.hidden = true;
+      return;
+    }
+    galleryHost.parentElement.querySelector(".filter-bar").hidden = false;
+    filterButtons.forEach(button => {
+      const style = button.dataset.filter;
+      button.hidden = style !== "all" && !items.some(item => item.style === style);
+      button.setAttribute("aria-pressed", String(style === "all"));
+    });
     let currentFilter = "all";
     let filteredItems = items.slice();
     let activeIndex = 0;
-
-    function getPlaceholderSvg(kind) {
-      if (kind === "brows") {
-        return `<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="M12 48 C24 30, 48 28, 68 38" stroke-linecap="round"/>
-          <path d="M18 46 C28 34, 46 33, 62 40" stroke-linecap="round" opacity="0.6"/>
-          <path d="M22 39 L26 32 M30 35 L33 28 M39 33 L41 26 M48 33 L50 27" stroke-linecap="round" opacity="0.5"/>
-          <circle cx="40" cy="54" r="3" fill="currentColor" opacity="0.35"/>
-        </svg>`;
-      }
-      if (kind === "lips") {
-        return `<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="M12 42 C22 30, 34 30, 40 36 C46 30, 58 30, 68 42 C56 54, 24 54, 12 42 Z" stroke-linejoin="round"/>
-          <path d="M14 42 C28 45, 52 45, 66 42" stroke-linecap="round" opacity="0.6"/>
-          <path d="M35 22 L40 16 L45 22" stroke-linecap="round" opacity="0.45"/>
-        </svg>`;
-      }
-      return `<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-        <path d="M40 14 C40 36, 40 50, 40 66" stroke-linecap="round"/>
-        <path d="M40 28 C52 24, 58 18, 56 14 C48 16, 42 22, 40 28 Z"/>
-        <path d="M40 40 C28 36, 22 30, 24 26 C32 28, 38 34, 40 40 Z"/>
-        <path d="M40 50 C52 46, 58 40, 56 36 C48 38, 42 44, 40 50 Z"/>
-      </svg>`;
-    }
 
     function renderGallery() {
       filteredItems =
@@ -286,13 +272,7 @@
 
       galleryHost.innerHTML = filteredItems
         .map((item, idx) => {
-          const mediaHtml = item.image
-            ? `<img src="${rootPrefix}${item.image}" alt="${item.alt}" loading="lazy" decoding="async">`
-            : `<div class="placeholder-art">
-                 ${getPlaceholderSvg(item.placeholderIcon)}
-                 <strong>${item.title}</strong>
-                 <span>Photo Slot · Add to Portfolio</span>
-               </div>`;
+          const mediaHtml = `<img src="${rootPrefix}${item.image}" alt="${item.alt}" loading="lazy" decoding="async">`;
 
           return `
             <figure class="gallery-card">
@@ -303,12 +283,8 @@
                 <span class="gallery-zoom-badge">Tap to View ↗</span>
               </button>
               <figcaption class="gallery-caption">
-                <div class="gallery-caption-top">
-                  <span class="gallery-pill">${item.styleLabel}</span>
-                  <span class="gallery-placement">${item.placement}</span>
-                </div>
                 <h3>${item.title}</h3>
-                <p>${item.description}</p>
+                <span class="gallery-placement">${item.placement}</span>
               </figcaption>
             </figure>`;
         })
@@ -372,13 +348,7 @@
       lbTitle.textContent = item.title;
       lbPlacement.textContent = item.placement;
       lbDesc.textContent = item.description;
-      lbMedia.innerHTML = item.image
-        ? `<img src="${rootPrefix}${item.image}" alt="${item.alt}">`
-        : `<div class="placeholder-art" style="min-height: 16rem; width: 100%;">
-             ${getPlaceholderSvg(item.placeholderIcon)}
-             <strong>${item.title}</strong>
-             <span>Drop real photo in assets/img/portfolio/${category}/</span>
-           </div>`;
+      lbMedia.innerHTML = `<img src="${rootPrefix}${item.image}" alt="${item.alt}">`;
     }
 
     let lastFocused = null;
@@ -448,7 +418,10 @@
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         currentFilter = btn.dataset.filter;
-        filterButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+        filterButtons.forEach((b) => {
+          b.classList.toggle("is-active", b === btn);
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
         renderGallery();
       });
     });

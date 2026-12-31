@@ -3,7 +3,8 @@
 Static website for **Aimee · Fine Line Tattoo & PMU Artist** at **Glow Salon, Shrewsbury**, built for zero-build **GitHub Pages** hosting (matching the root `.nojekyll` static architecture of `hledwards33/attention-is-all-ewe-need`).
 
 ## Pages
-- `/` — Home (Hero, Portfolio Pillars, About Aimee, Booking Journey, Glow Salon Shrewsbury Studio Details)
+- `/` — Home (selected work, artist introduction, treatments and studio details)
+- `/about/` — Meet Aimee and explore a selection of her work
 - `/portfolio/fine-line-tattoos/` — Fine Line Tattoos Portfolio (filterable + lightbox)
 - `/portfolio/brows/` — Brows (PMU) Portfolio (Microblading, Shading, Combination Brows)
 - `/portfolio/lip-blush/` — Lip Blush Portfolio
@@ -23,3 +24,4 @@ Static website for **Aimee · Fine Line Tattoo & PMU Artist** at **Glow Salon, S
    - `assets/img/portfolio/brows/`
    - `assets/img/portfolio/lip-blush/`
 2. Open `assets/js/portfolio-data.js` and replace `image: null` (or add a new item) with `"assets/img/portfolio/<category>/<filename>.jpg"`.
+3. Entries without an image are hidden from the public gallery until a photo is added.
